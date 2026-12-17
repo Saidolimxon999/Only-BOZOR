@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Search, ShoppingBag, MapPin, Truck, ScanLine, Plus, Minus, X,
   ArrowUpRight, SlidersHorizontal, Heart, Star, Clock3, Store,
@@ -63,6 +63,28 @@ export default function Home(){
   const [locationMessage,setLocationMessage]=useState("Joylashuv hali aniqlanmagan.");
   const [shopObjects,setShopObjects]=useState([{id:1,type:"shelf",emoji:"🗄️",name:"Javon"},{id:2,type:"product",emoji:"🍎",name:"Olma"},{id:3,type:"product",emoji:"🥛",name:"Sut"}]);
   const [shopItem,setShopItem]=useState("🍎|Olma");
+  const [storageReady,setStorageReady]=useState(false);
+  useEffect(()=>{
+    try {
+      const saved=localStorage.getItem("only-bozor-state-v1");
+      if(saved){
+        const data=JSON.parse(saved);
+        if(data && typeof data==="object"){
+          if(data.cart && typeof data.cart==="object") setCart(data.cart);
+          if(Array.isArray(data.orders)) setOrders(data.orders);
+          if(Array.isArray(data.favorites)) setFavorites(data.favorites);
+          if(Array.isArray(data.shopObjects)) setShopObjects(data.shopObjects);
+        }
+      }
+    } catch { /* Noto‘g‘ri yoki bloklangan saqlangan ma’lumotni e’tiborsiz qoldiramiz. */ }
+    setStorageReady(true);
+  },[]);
+  useEffect(()=>{
+    if(!storageReady) return;
+    try {
+      localStorage.setItem("only-bozor-state-v1",JSON.stringify({cart,orders,favorites,shopObjects}));
+    } catch { toast("Brauzer xotirasiga saqlab bo‘lmadi."); }
+  },[storageReady,cart,orders,favorites,shopObjects]);
   const courierFee=15000;
   const filtered=useMemo(()=>products.filter(p=>(category==="Barchasi"||p.category===category)&&(p.name+" "+p.shop).toLowerCase().includes(query.toLowerCase())),[category,query]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
