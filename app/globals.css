@@ -4,3 +4,33 @@
 @media(max-width:1000px){.app-shell{padding:0 24px}.nav-links{gap:17px}.hero{gap:15px}.hero h1{font-size:57px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-row>div{gap:8px}.trust-row span{font-size:9px}.delivery-steps{gap:5px}}
 @media(max-width:720px){.app-shell{padding:0 16px}.announcement{font-size:8px}.announcement span{display:none}.topbar{height:70px}.nav-links{display:none;position:absolute;top:69px;left:0;right:0;padding:17px;background:#101b21;border:1px solid var(--line);border-radius:0 0 14px 14px}.nav-links.nav-open{display:grid;gap:17px}.mobile-menu{display:grid;place-items:center}.icon-action{display:none}.cart-action{height:38px}.cart-action span{display:none}.hero{grid-template-columns:1fr;padding:46px 0 30px;gap:0}.hero h1{font-size:clamp(43px,10vw,60px)}.hero-visual{height:360px;margin-top:10px}.hero-image-card{width:300px;height:300px}.hero-food-art{height:175px}.food-large{font-size:94px}.food-orange{font-size:54px}.food-berry{font-size:43px}.note-top{right:0;top:24px}.note-bottom{left:0;bottom:15px}.hero-orbit{max-width:100%}.trust-row{grid-template-columns:repeat(2,1fr);gap:15px;padding:17px 8px;margin-bottom:48px}.trust-row>div{justify-content:flex-start;padding-left:12px;border-right:0}.trust-row>div:nth-child(odd){border-right:1px solid var(--line)}.trust-row>div>b{font-size:16px}.section{padding-bottom:52px}.section-heading h2{font-size:25px}.section-heading{align-items:flex-start;gap:12px}.section-heading>.text-link{white-space:nowrap;font-size:9px}.category-pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.category-pill{white-space:nowrap}.filter-button{display:none}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:140px}.product-emoji{font-size:60px}.product-details{padding:11px}.product-details h3{font-size:12px}.price-line b{font-size:11px}.market-feature-grid{grid-template-columns:1fr}.map-preview{height:280px}.shop-cards{grid-template-columns:1fr}.virtual-section{grid-template-columns:1fr;padding:24px 18px;gap:10px;margin-bottom:50px}.virtual-art{height:240px}.v-shop{width:125px;height:100px}.v-shop div{font-size:18px}.delivery-section{flex-wrap:wrap;align-items:flex-start;padding:18px}.delivery-copy{min-width:calc(100% - 80px)}.delivery-steps{width:100%;justify-content:center;padding-top:10px}.footer{flex-wrap:wrap}.footer-main{width:100%}.footer-links{order:2}.footer>small{order:3}.scan-fab{width:48px;height:48px;right:15px;bottom:15px}}
 @media(max-width:390px){.hero-search{gap:7px;padding-left:11px}.hero-search input{font-size:10px}.hero-search button{padding:0 10px;font-size:10px}.hero-benefits{gap:9px}.hero-benefits span{font-size:8px}.hero-visual{height:330px}.hero-image-card{width:270px;height:285px;padding:18px}.hero-card-bottom h3{font-size:16px}.note-top{right:-3px}.note-bottom{left:-3px}.floating-note{padding:9px}.floating-note b{font-size:9px}.product-art{height:120px}.product-emoji{font-size:53px}.product-details{padding:9px}.add-to-cart{font-size:9px}.section-heading h2{font-size:22px}.section-heading>.text-link{font-size:8px}.shop-card{padding:11px}.shop-tag{display:none}.delivery-copy h2{font-size:16px}}
+
+/* ONLY BOZOR: aksiyalar va qulay pastki navigatsiya */
+.promotions-section{scroll-margin-top:28px}
+.promo-notice{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin:0 0 18px;border:1px solid #b7f58b2c;border-radius:13px;background:#b7f58b0b;color:#b7f58b;font-size:10px;line-height:1.6}
+.promo-notice svg{flex-shrink:0;margin-top:1px}
+.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.promo-card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);transition:transform .2s,border-color .2s}
+.promo-card:hover{transform:translateY(-4px);border-color:#b7f58b55}
+.promo-art{height:130px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#b7f58b22,transparent 55%),linear-gradient(145deg,#1b302a,#152128)}
+.promo-art>span{font-size:59px;filter:drop-shadow(0 12px 12px #0008)}
+.promo-art>b{position:absolute;top:11px;left:11px;padding:6px 9px;border-radius:8px;background:var(--green);color:#142018;font-size:11px}
+.promo-details{padding:14px}
+.promo-details>small{color:var(--muted);font-size:9px}
+.promo-details h3{min-height:36px;margin:7px 0 11px;font-size:12px;line-height:1.5}
+.promo-price{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.promo-price b{color:var(--green);font-size:13px}
+.promo-price del{color:#81908a;font-size:10px}
+.promo-link{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding:10px;border:1px solid #b7f58b3c;border-radius:9px;color:var(--green);text-decoration:none;font-size:10px;font-weight:700}
+.promo-link:hover{background:#b7f58b14}
+.promo-source{margin:15px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
+.promo-source a{color:var(--green)}
+.bottom-nav{position:fixed;z-index:15;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;border:1px solid #ffffff24;border-radius:19px;background:#0d191feF;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 45px #0009}
+.bottom-nav-item{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 3px;border:0;border-radius:12px;background:transparent;color:#93a39d;font-size:9px;white-space:nowrap;transition:background .2s,color .2s}
+.bottom-nav-item.active{background:#b7f58b16;color:var(--green)}
+.bottom-nav-item svg{flex-shrink:0}
+.bottom-nav-item i{position:absolute;top:1px;right:calc(50% - 23px);min-width:16px;padding:2px 4px;border-radius:20px;background:var(--green);color:#142018;font-size:8px;font-style:normal}
+html{scroll-padding-bottom:100px}
+body{padding-bottom:94px}
+.scan-fab{bottom:105px}
+@media(max-width:720px){.promo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.promo-art{height:112px}.promo-art>span{font-size:49px}.promo-details{padding:11px}.promo-details h3{font-size:11px;min-height:48px}.promo-price b{font-size:11px}.promo-link{font-size:9px;padding:9px 5px}.bottom-nav{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);padding:6px;gap:2px}.bottom-nav-item{font-size:8px;padding:7px 1px}.bottom-nav-item svg{width:18px;height:18px}.scan-fab{bottom:95px;right:15px}body{padding-bottom:100px}}
