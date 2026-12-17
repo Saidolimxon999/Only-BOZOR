@@ -82,9 +82,6 @@ export default function Home(){
       toast("Ovoz fayli yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.");
     }
   };
-  useEffect(()=>{
-    setIntroStarted(true);
-  },[]);
 
   useEffect(()=>{
     try {
