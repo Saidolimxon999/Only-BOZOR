@@ -33,6 +33,14 @@ const shops=[
   {name:"Baraka market",kind:"Supermarket",distance:"0.8 km",emoji:"🛒",rating:"4.8",tag:"Tez yetkazish"},
   {name:"Samarqand nonlari",kind:"Nonvoyxona",distance:"1.6 km",emoji:"🥖",rating:"5.0",tag:"Yangi pishgan"}
 ];
+const promoItems=[
+  {id:101,name:"Tuyaqush yog‘i (Emu Oil), 60 ml",price:59000,oldPrice:340000,discount:83,shop:"Suzma Market",emoji:"🧴",category:"Parvarish"},
+  {id:102,name:"Avtomobil yuvish uchun to‘plam",price:99000,oldPrice:399000,discount:75,shop:"Suzma Market",emoji:"🚗",category:"Avto"},
+  {id:103,name:"Portativ karaoke kolonka",price:399000,oldPrice:1500000,discount:73,shop:"Suzma Market",emoji:"🔊",category:"Elektronika"},
+  {id:104,name:"Ayollar qo‘l soati",price:69000,oldPrice:259000,discount:73,shop:"Suzma Market",emoji:"⌚",category:"Aksessuar"},
+  {id:105,name:"Elektr skovorodka",price:65000,oldPrice:220000,discount:70,shop:"Suzma Market",emoji:"🍳",category:"Oshxona"},
+  {id:106,name:"Universal telefon ushlagichi",price:49000,oldPrice:150000,discount:67,shop:"Suzma Market",emoji:"📱",category:"Aksessuar"}
+];
 const money=(n:number)=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
 
 export default function Home(){
@@ -44,6 +52,7 @@ export default function Home(){
   const [mobileMenu,setMobileMenu]=useState(false);
   const [notice,setNotice]=useState("");
   const [activeTab,setActiveTab]=useState("Tavsiya etiladi");
+  const [activeBottom,setActiveBottom]=useState("home");
   const filtered=useMemo(()=>products.filter(p=>(category==="Barchasi"||p.category===category)&&(p.name+" "+p.shop).toLowerCase().includes(query.toLowerCase())),[category,query]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
@@ -51,6 +60,7 @@ export default function Home(){
   const subtract=(id:number)=>setCart(v=>({...v,[id]:Math.max(0,(v[id]||0)-1)}));
   const toggleFavorite=(id:number)=>setFavorites(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
   const toast=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(""),2600);};
+  const goTo=(id:string)=>{setActiveBottom(id);document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMobileMenu(false);};
 
   return <main className="app-shell">
     <div className="announcement"><Sparkles size={13}/> ONLY BOZOR — xarid qilishning yangi usuli <span>Hammasi bir platformada</span></div>
@@ -99,6 +109,17 @@ export default function Home(){
       {filtered.length===0&&<div className="no-results">Bu so‘rov bo‘yicha mahsulot topilmadi. Boshqa nom bilan qidirib ko‘ring.</div>}
     </section>
 
+
+    <section className="promotions-section section" id="promotions">
+      <div className="section-heading"><div><div className="eyebrow">INTERNETDAGI TAKLIFLAR</div><h2>Hozirgi aksiyalar</h2><p>Hamkor do‘kon saytida ko‘rsatilgan chegirmali mahsulotlar.</p></div><a className="text-link" href="https://suzma-market.uz/" target="_blank" rel="noopener noreferrer">Barcha aksiyalar <ArrowUpRight size={17}/></a></div>
+      <div className="promo-notice"><Sparkles size={16}/><span>Takliflar Suzma Market saytida ko‘rsatilgan narxlardan olindi. Narx, zaxira va chegirma muddati xarid vaqtida o‘zgarishi mumkin.</span></div>
+      <div className="promo-grid">{promoItems.map(p=><article className="promo-card" key={p.id}>
+        <div className="promo-art"><span>{p.emoji}</span><b>−{p.discount}%</b></div>
+        <div className="promo-details"><small>{p.shop} · {p.category}</small><h3>{p.name}</h3><div className="promo-price"><b>{money(p.price)}</b><del>{money(p.oldPrice)}</del></div><a href="https://suzma-market.uz/" target="_blank" rel="noopener noreferrer" className="promo-link">Manbada tekshirish <ArrowUpRight size={15}/></a></div>
+      </article>)}</div>
+      <p className="promo-source">Manba: <a href="https://suzma-market.uz/" target="_blank" rel="noopener noreferrer">Suzma Market — Chegirmalar</a>. ONLY BOZOR bu takliflar sotuvchisi emas; xarid va to‘lov manba saytida amalga oshadi.</p>
+    </section>
+
     <section className="markets-section section" id="markets">
       <div className="section-heading"><div><div className="eyebrow">SAVDO NUQTALARI</div><h2>Bozorlar va do‘konlar</h2><p>Atrofingizdagi savdo joylarini bitta joydan ko‘ring.</p></div><button className="text-link" onClick={()=>toast("Haqiqiy xarita ulanishi keyingi bosqichda.")}>Xaritani ochish <ArrowUpRight size={17}/></button></div>
       <div className="market-feature-grid"><div className="map-preview"><div className="map-street street-1"/><div className="map-street street-2"/><div className="map-street street-3"/><div className="map-block block-1"/><div className="map-block block-2"/><div className="map-block block-3"/><div className="map-pin mp-1">🥬</div><div className="map-pin mp-2">🛒</div><div className="map-pin mp-3">🥖</div><div className="map-you"><span/></div><div className="map-caption"><span><Navigation size={14}/> HUDUD XARITASI</span><b>Do‘konlar joylashuvi</b><small>Namoyish maketi · GPS ulanmagan</small></div><div className="map-zoom"><button onClick={()=>toast("Xarita kattalashtirish haqiqiy xarita ulanganda ishlaydi.")}>+</button><button onClick={()=>toast("Xarita kichraytirish haqiqiy xarita ulanganda ishlaydi.")}>−</button></div></div>
@@ -113,6 +134,14 @@ export default function Home(){
 
     {cartOpen&&<div className="modal-backdrop" onClick={()=>setCartOpen(false)}><section className="cart-modal" onClick={e=>e.stopPropagation()}><div className="modal-heading"><div><small>XARIDLARINGIZ</small><h2>Savatcha <span>({count})</span></h2></div><button onClick={()=>setCartOpen(false)}><X/></button></div>{products.filter(p=>cart[p.id]>0).map(p=><div className="cart-row" key={p.id}><span className="cart-emoji">{p.emoji}</span><div className="cart-product"><b>{p.name}</b><small>{money(p.price)}</small></div><div className="quantity"><button onClick={()=>subtract(p.id)}><Minus size={13}/></button><b>{cart[p.id]}</b><button onClick={()=>add(p.id)}><Plus size={13}/></button></div><strong>{money(p.price*cart[p.id])}</strong></div>)}{count===0&&<div className="empty-cart"><ShoppingBag size={35}/><b>Savatcha hozircha bo‘sh</b><small>Mahsulotlarni tanlab, savatchaga qo‘shing.</small></div>}<div className="cart-total"><span>Jami summa</span><b>{money(total)}</b></div><button className="checkout-button" onClick={()=>{setCartOpen(false);toast("Buyurtma rasmiylashtirish uchun backend va to‘lov hamkori kerak.")}}>Buyurtmani davom ettirish <ArrowUpRight size={17}/></button><p className="secure-note">Demo rejim · haqiqiy to‘lov amalga oshirilmaydi</p></section></div>}
     {notice&&<div className="toast-message">{notice}</div>}
+
+    <nav className="bottom-nav" aria-label="Asosiy navigatsiya">
+      <button className={activeBottom==="home"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("home")}><Store size={19}/><span>Bosh sahifa</span></button>
+      <button className={activeBottom==="catalog"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("catalog")}><Search size={19}/><span>Katalog</span></button>
+      <button className={activeBottom==="promotions"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("promotions")}><Sparkles size={19}/><span>Aksiyalar</span></button>
+      <button className={activeBottom==="markets"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("markets")}><MapPin size={19}/><span>Xarita</span></button>
+      <button className="bottom-nav-item nav-cart" onClick={()=>{setActiveBottom("cart");setCartOpen(true);}}><ShoppingBag size={19}/><span>Savatcha</span>{count>0&&<i>{count}</i>}</button>
+    </nav>
     <button className="scan-fab" onClick={()=>toast("Kamera orqali skanerlash keyingi bosqichda ulanadi.")} aria-label="Mahsulotni skanerlash"><ScanLine size={22}/></button>
   </main>;
 }
