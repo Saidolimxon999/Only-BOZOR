@@ -65,7 +65,7 @@ export default function Home(){
   const [shopItem,setShopItem]=useState("🍎|Olma");
   const [storageReady,setStorageReady]=useState(false);
   const [introVisible,setIntroVisible]=useState(true);
-  const [voiceEnabled,setVoiceEnabled]=useState(true);
+  const [introStarted,setIntroStarted]=useState(false);
   const speakIntro=()=>{
     if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
       toast("Bu brauzer ovozli o‘qishni qo‘llamaydi.");
@@ -84,13 +84,7 @@ export default function Home(){
     utterance.onerror=()=>toast("Ovoz ishlamadi. Telefon media ovozini va brauzer ovoz sozlamasini tekshiring.");
     synth.speak(utterance);
   };
-  useEffect(()=>{
-    if(!introVisible || !voiceEnabled) return;
-    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-    const timer=window.setTimeout(()=>speakIntro(),1100);
-    const timers=[timer];
-    return ()=>{timers.forEach(window.clearTimeout);window.speechSynthesis?.cancel();};
-  },[introVisible,voiceEnabled]);
+
 
   useEffect(()=>{
     try {
@@ -139,7 +133,7 @@ export default function Home(){
   const addShopObject=(type:"shelf"|"product")=>{const [emoji,name]=shopItem.split("|");setShopObjects(v=>[...v,{id:Date.now(),type,emoji:type==="shelf"?"🗄️":emoji,name:type==="shelf"?"Yangi javon":name}]);};
   const placeOrder=()=>{if(count===0){toast("Avval savatchaga mahsulot qo‘shing.");return;}if(!deliveryAddress.trim()){toast("Yetkazib berish manzilini kiriting.");return;}const order:Order={id:"OB-"+Date.now().toString().slice(-7),items:products.filter(p=>cart[p.id]>0).map(p=>({name:p.name,qty:cart[p.id],price:p.price,emoji:p.emoji})),total:total+courierFee,address:deliveryAddress.trim(),payment:paymentMethod,courierFee,status:"Buyurtma qabul qilindi",eta:"45–60 daqiqa (demo taxmin)",createdAt:new Date().toLocaleString("uz-UZ")};setOrders(v=>[order,...v]);setCart({});setCheckoutOpen(false);setCartOpen(false);setActiveBottom("orders");setTimeout(()=>document.getElementById("orders")?.scrollIntoView({behavior:"smooth"}),100);toast("Buyurtma "+order.id+" yaratildi. Demo rejimda saqlandi.");};
 
-  return <main className="app-shell">\n    {introVisible&&<div className="only-bozor-intro" role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
+  return <main className="app-shell">\n    {introVisible&&<div className={introStarted?"only-bozor-intro intro-started":"only-bozor-intro"} role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
       <div className="intro-topline"><span className="intro-logo">O</span><span>ONLY <b>BOZOR</b></span><small>YANGI SAVDO TAJRIBASI</small></div>
       <div className="intro-stage">
         <div className="intro-globe"><div className="globe-grid"/><span>🌍</span><i className="globe-orbit orbit-a"/><i className="globe-orbit orbit-b"/></div>
@@ -149,7 +143,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={speakIntro}>🔊 Ovozni yoqish</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{if(!introStarted){speakIntro();setIntroStarted(true);}else{setIntroVisible(false);}}}>{introStarted?"Bozorga kirish":"BOSHLASH"} <span>↗</span></button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
