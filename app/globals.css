@@ -78,3 +78,54 @@ body{padding-bottom:94px}
 .checkout-button:disabled{opacity:.4;cursor:not-allowed}
 .back-cart{padding:10px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);font-size:10px}
 @media(max-width:720px){.cart-fab{right:72px;bottom:95px;width:48px;height:48px}.scan-fab{right:15px;bottom:95px}.order-card{padding:13px}.order-info-grid{gap:11px}.order-info-grid b{font-size:9px}.route-labels{font-size:7px}.cart-modal{max-height:86vh;padding:18px}}
+
+
+/* Kuryer kabineti va API kalitisiz OSM xaritasi */
+.courier-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;align-items:stretch}
+.courier-jobs,.courier-map-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;backdrop-filter:blur(18px)}
+.courier-jobs>h3,.courier-map-head h3{display:flex;align-items:center;gap:8px;margin:0 0 13px;font:700 14px Manrope}
+.courier-jobs>h3 svg,.courier-map-head h3 svg{color:var(--green)}
+.courier-job{padding:13px 0;border-top:1px solid var(--line)}
+.courier-job-top,.courier-job-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.courier-job-top>b{font-size:10px}
+.job-new,.job-accepted{padding:5px 8px;border-radius:20px;background:#b7f58b15;color:var(--green);font-size:8px}
+.job-accepted{background:#70e5c015;color:var(--mint)}
+.courier-stops{display:grid;gap:7px;margin:12px 0;color:var(--muted);font-size:9px}
+.courier-stops b{color:var(--text);font-weight:600}
+.courier-job-meta{margin:9px 0}
+.courier-job-meta span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px}
+.courier-job-meta b{color:var(--green);font-size:12px}
+.courier-job>button,.courier-map-head>button,.builder-toolbar button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid #b7f58b40;border-radius:9px;background:#b7f58b14;color:var(--green);font-size:9px;font-weight:700}
+.courier-job>button:disabled{opacity:.45}
+.courier-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.courier-map-head h3{margin-bottom:5px}
+.courier-map-head p{margin:0;color:var(--muted);font-size:9px}
+.courier-map-card iframe{width:100%;height:270px;border:0;border-radius:12px;background:#15232b}
+.courier-map-card>a{display:inline-block;margin-top:8px;color:var(--green);font-size:9px;text-decoration:none}
+.map-no-location{height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:25px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.map-no-location svg{color:var(--green)}
+.map-no-location b{color:var(--text);font-size:12px}
+.map-no-location small{max-width:270px;font-size:9px;line-height:1.7}
+.map-disclaimer,.demo-warning{color:var(--muted);font-size:9px;line-height:1.7}
+.demo-warning{margin-top:15px;padding:12px;border:1px solid #f2c77933;border-radius:10px;background:#f2c77909;color:#c9b995}
+/* 3D do‘kon quruvchi */
+.builder-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.builder-toolbar select{min-width:130px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#13212a;color:var(--text);font-size:10px}
+.builder-toolbar .builder-reset{border-color:var(--line);background:#ffffff08;color:var(--muted)}
+.shop-builder{display:grid;grid-template-columns:1.5fr .8fr;gap:15px}
+.shop-room{height:330px;position:relative;overflow:hidden;border:1px solid #ffffff1c;border-radius:17px;background:linear-gradient(180deg,#152b2c,#0b141b 72%);perspective:850px}
+.room-back{position:absolute;left:8%;right:8%;top:8%;height:65%;border:2px solid #b7f58b2b;background:linear-gradient(145deg,#ffffff0b,#ffffff02);transform:rotateX(-3deg);display:flex;align-items:flex-start;justify-content:center;padding:12px;color:#b7f58b;font:800 10px Manrope;letter-spacing:.18em}
+.room-back:before,.room-back:after{content:"";position:absolute;top:20%;bottom:8%;width:1px;background:#b7f58b22}
+.room-back:before{left:33%}.room-back:after{right:33%}
+.room-floor{position:absolute;left:-8%;right:-8%;bottom:-20%;height:55%;transform:rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 48px),linear-gradient(145deg,#1c3834,#101b22);border-top:2px solid #b7f58b44}
+.room-objects{position:absolute;inset:25% 10% 18%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(5px,2vw,22px);flex-wrap:wrap;perspective:500px}
+.room-shelf{width:75px;height:105px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:8px 3px;border:1px solid #b7f58b70;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#30483d,#172c26 45%,#344e40);box-shadow:8px 10px 15px #0008;transform:rotateY(-8deg);color:#e6f3e8}
+.room-shelf span{font-size:36px}.room-shelf small,.room-product small{font-size:8px;text-align:center}
+.room-product{min-width:52px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px;border:1px solid #ffffff2c;border-radius:10px;background:linear-gradient(145deg,#ffffff24,#ffffff08);box-shadow:0 8px 14px #0007;transform:rotateY(-9deg);backdrop-filter:blur(8px)}
+.room-product span{font-size:28px}
+.shop-object-list{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff07}
+.shop-object-list h3{margin:0 0 10px;font:700 12px Manrope}
+.shop-object-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:10px}
+.shop-object-row button{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:#ffffff08;color:#e9a2a2}
+.shop-object-list>small{display:block;margin-top:12px;color:var(--muted);font-size:8px;line-height:1.7}
+@media(max-width:800px){.courier-layout{grid-template-columns:1fr}.shop-builder{grid-template-columns:1fr}.shop-room{height:300px}.courier-map-head{flex-direction:column}.courier-map-head>button{align-self:flex-start}.bottom-nav{overflow-x:auto;justify-content:flex-start}.bottom-nav-item{min-width:64px}}
