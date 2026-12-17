@@ -146,7 +146,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.location.href="/kirish";}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{setVoiceEnabled(v=>!v);if(!voiceEnabled&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance("Only bozorga xush kelibsiz");u.lang="uz-UZ";window.speechSynthesis.speak(u);}}}>{voiceEnabled?"Ovoz yoqilgan":"Ovozni yoqish"}</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.location.href="/kirish";}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda.");u.lang="uz-UZ";u.rate=.92;window.speechSynthesis.speak(u);}}}>Ovoz eshitilmasa, bosing</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
