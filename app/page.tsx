@@ -66,27 +66,29 @@ export default function Home(){
   const [storageReady,setStorageReady]=useState(false);
   const [introVisible,setIntroVisible]=useState(true);
   const [voiceEnabled,setVoiceEnabled]=useState(true);
+  const speakIntro=()=>{
+    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+      toast("Bu brauzer ovozli o‘qishni qo‘llamaydi.");
+      return;
+    }
+    const synth=window.speechSynthesis;
+    synth.cancel();
+    synth.resume();
+    const utterance=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Va bittasi aynan sizga yaqin. Eng arzoni topiladi. Eng arzoni kerakmi? Only Bozor. Chegirmalar va eng arzon narxlar bir joyda.");
+    utterance.lang="uz-UZ";
+    utterance.rate=0.9;
+    utterance.pitch=1;
+    const voices=synth.getVoices();
+    const selected=voices.find(v=>v.lang.toLowerCase().startsWith("uz")) || voices.find(v=>v.lang.toLowerCase().startsWith("ru")) || voices.find(v=>v.default);
+    if(selected) utterance.voice=selected;
+    utterance.onerror=()=>toast("Ovoz ishlamadi. Telefon media ovozini va brauzer ovoz sozlamasini tekshiring.");
+    synth.speak(utterance);
+  };
   useEffect(()=>{
     if(!introVisible || !voiceEnabled) return;
     if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-    const lines=[
-      {at:900,text:"Butun dunyo bo‘ylab xaridlar boshlandi..."},
-      {at:3900,text:"...va bittasi aynan sizga yaqin."},
-      {at:7000,text:"Eng arzoni topiladi."},
-      {at:10100,text:"Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda."}
-    ];
-    const timers=lines.map(line=>window.setTimeout(()=>{
-      if(!window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const utterance=new SpeechSynthesisUtterance(line.text);
-      utterance.lang="uz-UZ";
-      utterance.rate=0.92;
-      utterance.pitch=1;
-      const voices=window.speechSynthesis.getVoices();
-      const uzVoice=voices.find(v=>v.lang.toLowerCase().startsWith("uz"));
-      if(uzVoice) utterance.voice=uzVoice;
-      window.speechSynthesis.speak(utterance);
-    },line.at));
+    const timer=window.setTimeout(()=>speakIntro(),1100);
+    const timers=[timer];
     return ()=>{timers.forEach(window.clearTimeout);window.speechSynthesis?.cancel();};
   },[introVisible,voiceEnabled]);
 
@@ -147,7 +149,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda.");u.lang="uz-UZ";u.rate=.92;window.speechSynthesis.speak(u);}}}>Ovoz eshitilmasa, bosing</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={speakIntro}>🔊 Ovozni yoqish</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
