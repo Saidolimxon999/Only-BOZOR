@@ -75,13 +75,18 @@ export default function Home(){
     synth.cancel();
     synth.resume();
     const utterance=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Va bittasi aynan sizga yaqin. Eng arzoni topiladi. Eng arzoni kerakmi? Only Bozor. Chegirmalar va eng arzon narxlar bir joyda.");
-    utterance.lang="uz-UZ";
     utterance.rate=0.9;
     utterance.pitch=1;
     const voices=synth.getVoices();
-    const selected=voices.find(v=>v.lang.toLowerCase().startsWith("uz")) || voices.find(v=>v.lang.toLowerCase().startsWith("ru")) || voices.find(v=>v.default);
-    if(selected) utterance.voice=selected;
-    utterance.onerror=()=>toast("Ovoz ishlamadi. Telefon media ovozini va brauzer ovoz sozlamasini tekshiring.");
+    const selected=voices.find(v=>v.lang.toLowerCase().startsWith("uz")) || voices.find(v=>v.lang.toLowerCase().startsWith("ru")) || voices.find(v=>v.default) || voices[0];
+    if(selected){
+      utterance.voice=selected;
+      utterance.lang=selected.lang;
+    }else{
+      utterance.lang="uz-UZ";
+    }
+    utterance.onstart=()=>setNotice("ONLY BOZOR tanishtiruvi boshlandi");
+    utterance.onerror=()=>setNotice("Brauzer ovozni ijro eta olmadi. Telefon media ovozini tekshiring.");
     synth.speak(utterance);
   };
 
