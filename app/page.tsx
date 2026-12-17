@@ -136,7 +136,20 @@ export default function Home(){
   const addShopObject=(type:"shelf"|"product")=>{const [emoji,name]=shopItem.split("|");setShopObjects(v=>[...v,{id:Date.now(),type,emoji:type==="shelf"?"🗄️":emoji,name:type==="shelf"?"Yangi javon":name}]);};
   const placeOrder=()=>{if(count===0){toast("Avval savatchaga mahsulot qo‘shing.");return;}if(!deliveryAddress.trim()){toast("Yetkazib berish manzilini kiriting.");return;}const order:Order={id:"OB-"+Date.now().toString().slice(-7),items:products.filter(p=>cart[p.id]>0).map(p=>({name:p.name,qty:cart[p.id],price:p.price,emoji:p.emoji})),total:total+courierFee,address:deliveryAddress.trim(),payment:paymentMethod,courierFee,status:"Buyurtma qabul qilindi",eta:"45–60 daqiqa (demo taxmin)",createdAt:new Date().toLocaleString("uz-UZ")};setOrders(v=>[order,...v]);setCart({});setCheckoutOpen(false);setCartOpen(false);setActiveBottom("orders");setTimeout(()=>document.getElementById("orders")?.scrollIntoView({behavior:"smooth"}),100);toast("Buyurtma "+order.id+" yaratildi. Demo rejimda saqlandi.");};
 
-  return <main className="app-shell">
+  return <main className="app-shell">\n    {introVisible&&<div className="only-bozor-intro" role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
+      <div className="intro-topline"><span className="intro-logo">O</span><span>ONLY <b>BOZOR</b></span><small>YANGI SAVDO TAJRIBASI</small></div>
+      <div className="intro-stage">
+        <div className="intro-globe"><div className="globe-grid"/><span>🌍</span><i className="globe-orbit orbit-a"/><i className="globe-orbit orbit-b"/></div>
+        <div className="intro-basket">🛒<span>🍎</span><span>🥑</span><span>🥖</span></div>
+        <div className="intro-phone"><div className="phone-speaker"/><div className="phone-screen"><b>ONLY BOZOR</b><div className="phone-items"><span>🍎</span><span>🥛</span><span>🥑</span></div><strong>−50%</strong><small>ENG YAXSHI NARXLAR</small></div></div>
+        <div className="intro-market"><div className="market-sign">ONLY BOZOR <small>YANGI BOZOR</small></div><div className="market-awning"/><div className="market-counter"><span>🍎</span><span>🥖</span><span>🥑</span><span>🍊</span></div><div className="market-person">🧑‍🌾</div></div>
+        <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
+      </div>
+      <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.location.href="/kirish";}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{setVoiceEnabled(v=>!v);if(!voiceEnabled&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance("Only bozorga xush kelibsiz");u.lang="uz-UZ";window.speechSynthesis.speak(u);}}}>{voiceEnabled?"Ovoz yoqilgan":"Ovozni yoqish"}</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-progress"><i/></div>
+    </div>}
+
     <div className="announcement"><Sparkles size={13}/> ONLY BOZOR — xarid qilishning yangi usuli <span>Hammasi bir platformada</span></div>
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-symbol">O</span><span className="brand-name">ONLY <b>BOZOR</b><small>Aqlli savdo maydoni</small></span></a>
