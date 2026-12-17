@@ -129,7 +129,8 @@ export default function Home(){
   const addShopObject=(type:"shelf"|"product")=>{const [emoji,name]=shopItem.split("|");setShopObjects(v=>[...v,{id:Date.now(),type,emoji:type==="shelf"?"🗄️":emoji,name:type==="shelf"?"Yangi javon":name}]);};
   const placeOrder=()=>{if(count===0){toast("Avval savatchaga mahsulot qo‘shing.");return;}if(!deliveryAddress.trim()){toast("Yetkazib berish manzilini kiriting.");return;}const order:Order={id:"OB-"+Date.now().toString().slice(-7),items:products.filter(p=>cart[p.id]>0).map(p=>({name:p.name,qty:cart[p.id],price:p.price,emoji:p.emoji})),total:total+courierFee,address:deliveryAddress.trim(),payment:paymentMethod,courierFee,status:"Buyurtma qabul qilindi",eta:"45–60 daqiqa (demo taxmin)",createdAt:new Date().toLocaleString("uz-UZ")};setOrders(v=>[order,...v]);setCart({});setCheckoutOpen(false);setCartOpen(false);setActiveBottom("orders");setTimeout(()=>document.getElementById("orders")?.scrollIntoView({behavior:"smooth"}),100);toast("Buyurtma "+order.id+" yaratildi. Demo rejimda saqlandi.");};
 
-  return <main className="app-shell">\n    <audio ref={introAudioRef} src="/audio/only-bozor-intro.mp3" preload="auto" onEnded={()=>setIntroVisible(false)} />
+  return <main className="app-shell">
+    <audio ref={introAudioRef} src="/Only-BOZOR/audio/only-bozor-intro.mp3" preload="auto" onEnded={()=>setIntroVisible(false)} />
     {introVisible&&<div className={introStarted?"only-bozor-intro intro-started":"only-bozor-intro"} role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
       <div className="intro-topline"><span className="intro-logo">O</span><span>ONLY <b>BOZOR</b></span><small>YANGI SAVDO TAJRIBASI</small></div>
       <div className="intro-stage">
