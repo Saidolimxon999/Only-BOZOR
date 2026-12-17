@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search, ShoppingBag, MapPin, Truck, ScanLine, Plus, Minus, X,
   ArrowUpRight, SlidersHorizontal, Heart, Star, Clock3, Store,
@@ -66,12 +66,14 @@ export default function Home(){
   const [storageReady,setStorageReady]=useState(false);
   const [introVisible,setIntroVisible]=useState(true);
   const [introStarted,setIntroStarted]=useState(false);
+  const introVoiceStarted=useRef(false);
   const speakIntro=()=>{
     if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
       toast("Bu brauzer ovozli o‘qishni qo‘llamaydi.");
       return;
     }
     const synth=window.speechSynthesis;
+    introVoiceStarted.current=true;
     synth.cancel();
     synth.resume();
     const utterance=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Va bittasi aynan sizga yaqin. Eng arzoni topiladi. Eng arzoni kerakmi? Only Bozor. Chegirmalar va eng arzon narxlar bir joyda.");
@@ -86,10 +88,24 @@ export default function Home(){
       utterance.lang="uz-UZ";
     }
     utterance.onstart=()=>setNotice("ONLY BOZOR tanishtiruvi boshlandi");
-    utterance.onerror=()=>setNotice("Brauzer ovozni ijro eta olmadi. Telefon media ovozini tekshiring.");
+    utterance.onerror=()=>{introVoiceStarted.current=false;setNotice("Ovoz brauzer tomonidan bloklandi. Ekranga bir marta teging.");};
     synth.speak(utterance);
   };
 
+  // Kirish animatsiyasi sahifa ochilishi bilan boshlanadi. Brauzer avtomatik ovozni
+  // bloklasa, birinchi foydalanuvchi teginishida ovoz qayta ishga tushadi.
+  useEffect(()=>{
+    setIntroStarted(true);
+    const timer=window.setTimeout(()=>speakIntro(),650);
+    const unlock=()=>{if(!introVoiceStarted.current) speakIntro();};
+    window.addEventListener("pointerdown",unlock,{once:true});
+    window.addEventListener("keydown",unlock,{once:true});
+    return ()=>{
+      window.clearTimeout(timer);
+      window.removeEventListener("pointerdown",unlock);
+      window.removeEventListener("keydown",unlock);
+    };
+  },[]);
 
   useEffect(()=>{
     try {
@@ -148,7 +164,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{if(!introStarted){speakIntro();setIntroStarted(true);}else{setIntroVisible(false);}}}>{introStarted?"Bozorga kirish":"BOSHLASH"} <span>↗</span></button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
