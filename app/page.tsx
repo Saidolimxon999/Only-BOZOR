@@ -63,7 +63,32 @@ export default function Home(){
   const [locationMessage,setLocationMessage]=useState("Joylashuv hali aniqlanmagan.");
   const [shopObjects,setShopObjects]=useState([{id:1,type:"shelf",emoji:"🗄️",name:"Javon"},{id:2,type:"product",emoji:"🍎",name:"Olma"},{id:3,type:"product",emoji:"🥛",name:"Sut"}]);
   const [shopItem,setShopItem]=useState("🍎|Olma");
-  const [storageReady,setStorageReady]=useState(false);
+  const [storageReady,setStorageReady]=useState(false);\n  const [introVisible,setIntroVisible]=useState(true);
+  const [voiceEnabled,setVoiceEnabled]=useState(true);
+  useEffect(()=>{
+    if(!introVisible || !voiceEnabled) return;
+    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    const lines=[
+      {at:900,text:"Butun dunyo bo‘ylab xaridlar boshlandi..."},
+      {at:3900,text:"...va bittasi aynan sizga yaqin."},
+      {at:7000,text:"Eng arzoni topiladi."},
+      {at:10100,text:"Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda."}
+    ];
+    const timers=lines.map(line=>window.setTimeout(()=>{
+      if(!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(line.text);
+      utterance.lang="uz-UZ";
+      utterance.rate=0.92;
+      utterance.pitch=1;
+      const voices=window.speechSynthesis.getVoices();
+      const uzVoice=voices.find(v=>v.lang.toLowerCase().startsWith("uz"));
+      if(uzVoice) utterance.voice=uzVoice;
+      window.speechSynthesis.speak(utterance);
+    },line.at));
+    return ()=>{timers.forEach(window.clearTimeout);window.speechSynthesis?.cancel();};
+  },[introVisible,voiceEnabled]);
+
   useEffect(()=>{
     try {
       const saved=localStorage.getItem("only-bozor-state-v1");
