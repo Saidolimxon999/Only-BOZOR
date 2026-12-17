@@ -147,7 +147,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.location.href="/kirish";}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda.");u.lang="uz-UZ";u.rate=.92;window.speechSynthesis.speak(u);}}}>Ovoz eshitilmasa, bosing</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-sound" onClick={()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Eng arzoni kerakmi? Only bozor. Chegirmalar va eng arzon narxlar bir joyda.");u.lang="uz-UZ";u.rate=.92;window.speechSynthesis.speak(u);}}}>Ovoz eshitilmasa, bosing</button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
@@ -158,7 +158,7 @@ export default function Home(){
         <a className="active" href="#home">Bosh sahifa</a><a href="#catalog">Mahsulotlar</a><a href="#markets">Bozorlar</a><a href="#delivery">Yetkazib berish</a>
       </nav>
       <div className="header-actions">
-        <a className="cart-action" href="/kirish" style={{textDecoration:"none"}}>Kirish / Ro‘yxatdan o‘tish</a><button className="icon-action" aria-label="Sevimlilar" onClick={()=>toast("Sevimlilar: "+favorites.length+" ta mahsulot")}><Heart size={19}/></button>
+        <a className="cart-action" href="/Only-BOZOR/kirish/" style={{textDecoration:"none"}}>Kirish / Ro‘yxatdan o‘tish</a><button className="icon-action" aria-label="Sevimlilar" onClick={()=>toast("Sevimlilar: "+favorites.length+" ta mahsulot")}><Heart size={19}/></button>
         <button className="cart-action" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/><span>Savatcha</span><b>{count}</b></button>
         <button className="mobile-menu" onClick={()=>setMobileMenu(v=>!v)} aria-label="Menyu"><Menu/></button>
       </div>
