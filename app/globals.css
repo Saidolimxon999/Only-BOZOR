@@ -211,3 +211,9 @@ button{touch-action:manipulation}
 @keyframes introCopyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes introButtonIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes introProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-height:680px){.intro-stage{height:34vh;min-height:190px}.intro-market{height:175px}.intro-copy h1{font-size:34px}.intro-bottom{gap:6px}}
 
+
+
+/* Intro: BOSHLASH tugmasi va matn animatsiya boshlanishidan oldin ham ko‘rinsin */
+.only-bozor-intro:not(.intro-started) .intro-copy{animation:none!important;opacity:1!important;transform:none!important}
+.only-bozor-intro:not(.intro-started) .intro-enter{animation:none!important;opacity:1!important;transform:none!important}
+.only-bozor-intro .intro-enter{animation-delay:.25s!important}
