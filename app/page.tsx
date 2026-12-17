@@ -69,13 +69,17 @@ export default function Home(){
   const introAudioRef=useRef<HTMLAudioElement>(null);
   const startIntroAudio=async()=>{
     const audio=introAudioRef.current;
+    setIntroStarted(true);
     if(!audio){toast("Tanishtiruv ovozi topilmadi.");return;}
     try{
+      audio.pause();
       audio.currentTime=0;
+      audio.load();
       await audio.play();
       setNotice("ONLY BOZOR tanishtiruvi boshlandi");
-    }catch{
-      toast("Ovozni ijro etib bo‘lmadi. Qayta urinib ko‘ring.");
+    }catch(error){
+      console.error("ONLY BOZOR intro audio:",error);
+      toast("Ovoz fayli yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.");
     }
   };
   useEffect(()=>{
@@ -130,7 +134,7 @@ export default function Home(){
   const placeOrder=()=>{if(count===0){toast("Avval savatchaga mahsulot qo‘shing.");return;}if(!deliveryAddress.trim()){toast("Yetkazib berish manzilini kiriting.");return;}const order:Order={id:"OB-"+Date.now().toString().slice(-7),items:products.filter(p=>cart[p.id]>0).map(p=>({name:p.name,qty:cart[p.id],price:p.price,emoji:p.emoji})),total:total+courierFee,address:deliveryAddress.trim(),payment:paymentMethod,courierFee,status:"Buyurtma qabul qilindi",eta:"45–60 daqiqa (demo taxmin)",createdAt:new Date().toLocaleString("uz-UZ")};setOrders(v=>[order,...v]);setCart({});setCheckoutOpen(false);setCartOpen(false);setActiveBottom("orders");setTimeout(()=>document.getElementById("orders")?.scrollIntoView({behavior:"smooth"}),100);toast("Buyurtma "+order.id+" yaratildi. Demo rejimda saqlandi.");};
 
   return <main className="app-shell">
-    <audio ref={introAudioRef} src="/Only-BOZOR/audio/only-bozor-intro.mp3" preload="auto" onEnded={()=>setIntroVisible(false)} />
+    <audio ref={introAudioRef} src="/Only-BOZOR/audio/only-bozor-intro.mp3" preload="auto" playsInline onEnded={()=>setIntroVisible(false)} onError={()=>toast("Tanishtiruv ovoz fayli topilmadi.")} />
     {introVisible&&<div className={introStarted?"only-bozor-intro intro-started":"only-bozor-intro"} role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
       <div className="intro-topline"><span className="intro-logo">O</span><span>ONLY <b>BOZOR</b></span><small>YANGI SAVDO TAJRIBASI</small></div>
       <div className="intro-stage">
@@ -141,7 +145,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{void startIntroAudio();}}>Boshlash <span>↗</span></button><button className="intro-skip" onClick={()=>{introAudioRef.current?.pause();setIntroVisible(false);}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button type="button" className="intro-enter" aria-label="ONLY BOZOR tanishtiruvini boshlash" onClick={startIntroAudio}>Boshlash <span>↗</span></button><button type="button" className="intro-skip" onClick={()=>{introAudioRef.current?.pause();setIntroVisible(false);}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
