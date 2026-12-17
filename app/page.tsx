@@ -1,13 +1,118 @@
 "use client";
-import {useMemo,useState} from "react";
-import {Search,ShoppingBag,MapPin,Truck,ScanLine,Plus,Minus,X,Sparkles} from "lucide-react";
-const products=[{id:1,name:"Yangi uzilgan olma",shop:"Markaziy dehqon bozori",price:12000,old:15000,cat:"Meva-sabzavot",emoji:"🍎"},{id:2,name:"Sut 1 litr",shop:"Baraka market",price:14000,cat:"Oziq-ovqat",emoji:"🥛"},{id:3,name:"Tandir non",shop:"Nonvoyxona №1",price:4000,old:5000,cat:"Non mahsulotlari",emoji:"🥖"},{id:4,name:"Pomidor",shop:"Markaziy dehqon bozori",price:9000,cat:"Meva-sabzavot",emoji:"🍅"},{id:5,name:"Asal 500 g",shop:"Tabiiy mahsulotlar",price:48000,old:55000,cat:"Tabiiy mahsulotlar",emoji:"🍯"},{id:6,name:"Tuxum 10 dona",shop:"Baraka market",price:17000,cat:"Oziq-ovqat",emoji:"🥚"}];
+
+import { useMemo, useState } from "react";
+import {
+  Search, ShoppingBag, MapPin, Truck, ScanLine, Plus, Minus, X,
+  ArrowUpRight, SlidersHorizontal, Heart, Star, Clock3, Store,
+  ChevronRight, Sparkles, Navigation, PackageCheck, Menu
+} from "lucide-react";
+
+type Product = {
+  id:number; name:string; shop:string; price:number; oldPrice?:number;
+  category:string; emoji:string; color:string; rating:number; unit:string;
+};
+const products:Product[] = [
+  {id:1,name:"Qizil olma",shop:"Markaziy dehqon bozori",price:12000,oldPrice:15000,category:"Meva va sabzavot",emoji:"🍎",color:"rose",rating:4.9,unit:"1 kg"},
+  {id:2,name:"Tabiiy sut",shop:"Baraka market",price:14000,category:"Sut mahsulotlari",emoji:"🥛",color:"blue",rating:4.8,unit:"1 litr"},
+  {id:3,name:"Tandir non",shop:"Samarqand nonlari",price:4000,oldPrice:5000,category:"Non va pishiriqlar",emoji:"🥖",color:"amber",rating:5,unit:"1 dona"},
+  {id:4,name:"Shirin pomidor",shop:"Markaziy dehqon bozori",price:9000,category:"Meva va sabzavot",emoji:"🍅",color:"red",rating:4.7,unit:"1 kg"},
+  {id:5,name:"Tabiiy asal",shop:"Asal House",price:48000,oldPrice:55000,category:"Tabiiy mahsulotlar",emoji:"🍯",color:"gold",rating:4.9,unit:"500 g"},
+  {id:6,name:"Yangi tuxum",shop:"Baraka market",price:17000,category:"Sut mahsulotlari",emoji:"🥚",color:"cream",rating:4.8,unit:"10 dona"},
+  {id:7,name:"Shirin qulupnay",shop:"Bog‘bon market",price:26000,category:"Meva va sabzavot",emoji:"🍓",color:"pink",rating:4.9,unit:"500 g"},
+  {id:8,name:"Yashil bodring",shop:"Markaziy dehqon bozori",price:7000,category:"Meva va sabzavot",emoji:"🥒",color:"green",rating:4.6,unit:"1 kg"}
+];
+const categories=[
+  {name:"Barchasi",icon:"✦"},
+  {name:"Meva va sabzavot",icon:"🥑"},
+  {name:"Sut mahsulotlari",icon:"🥛"},
+  {name:"Non va pishiriqlar",icon:"🥐"},
+  {name:"Tabiiy mahsulotlar",icon:"🍯"}
+];
+const shops=[
+  {name:"Markaziy dehqon bozori",kind:"Dehqon bozori",distance:"1.2 km",emoji:"🥬",rating:"4.9",tag:"Eng ko‘p tanlangan"},
+  {name:"Baraka market",kind:"Supermarket",distance:"0.8 km",emoji:"🛒",rating:"4.8",tag:"Tez yetkazish"},
+  {name:"Samarqand nonlari",kind:"Nonvoyxona",distance:"1.6 km",emoji:"🥖",rating:"5.0",tag:"Yangi pishgan"}
+];
 const money=(n:number)=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
-export default function Home(){const[q,setQ]=useState("");const[cat,setCat]=useState("Barchasi");const[cart,setCart]=useState<Record<number,number>>({});const[open,setOpen]=useState(false);const[toast,setToast]=useState("");const cats=["Barchasi","Meva-sabzavot","Oziq-ovqat","Non mahsulotlari","Tabiiy mahsulotlar"];const list=useMemo(()=>products.filter(p=>(cat==="Barchasi"||p.cat===cat)&&(p.name+p.shop).toLowerCase().includes(q.toLowerCase())),[cat,q]);const count=Object.values(cart).reduce((a,b)=>a+b,0);const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);const add=(id:number)=>setCart(v=>({...v,[id]:(v[id]||0)+1}));const sub=(id:number)=>setCart(v=>({...v,[id]:Math.max(0,(v[id]||0)-1)}));
-return <main className="wrap"><header><a className="brand" href="#"><i>O</i><span>ONLY <b>BOZOR</b><small>Aqlli savdo maydoni</small></span></a><nav><a href="#products">Mahsulotlar</a><a href="#markets">Bozorlar</a><a href="#delivery">Yetkazib berish</a></nav><button className="cartBtn" onClick={()=>setOpen(true)}><ShoppingBag size={17}/> Savatcha <b>{count}</b></button></header>
-<section className="hero"><div><label><Sparkles size={14}/> YANGI AVLOD MARKETPLACE</label><h1>Bozor endi<br/><em>bir qadam</em> narida.</h1><p>Yaqin atrofdagi do‘konlarni toping, narxlarni solishtiring va xaridingizni qulay rejalashtiring.</p><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Mahsulot yoki do‘konni qidiring..."/></div><div className="stats"><span><b>120+</b> do‘kon konsepti</span><span><b>24/7</b> qidiruv</span><span><b>1 joyda</b> xaridlar</span></div></div><div className="heroArt"><div className="glass"><small>BUGUNGI TANLOV　<span>● LIVE</span></small><div className="fruit">🥑 🍊 🍓</div><h2>Yangi mahsulotlar</h2><p>Mahalliy do‘konlardan</p><hr/>Eng yaxshi narxlar ↗</div><aside><MapPin size={15}/> Yaqin do‘konlar</aside></div></section>
-<section id="products" className="section"><div className="heading"><div><label>SAVDO KATALOGI</label><h2>Ommabop mahsulotlar</h2></div><small>Demo katalog · narxlar namunaviy</small></div><div className="chips">{cats.map(c=><button className={cat===c?"chosen":""} onClick={()=>setCat(c)} key={c}>{c}</button>)}</div><div className="grid">{list.map(p=><article className="product" key={p.id}><div className="visual"><span>{p.emoji}</span>{p.old&&<b>CHEGIRMA</b>}<button onClick={()=>add(p.id)}><Plus/></button></div><div className="info"><small>{p.shop}</small><h3>{p.name}</h3><strong>{money(p.price)}</strong>{p.old&&<del>{money(p.old)}</del>}<button className="add" onClick={()=>add(p.id)}>Savatchaga qo‘shish</button></div></article>)}</div>{!list.length&&<p className="empty">Mos mahsulot topilmadi.</p>}</section>
-<section id="markets" className="section"><div className="heading"><div><label>XARITA VA DO‘KONLAR</label><h2>Atrofingizdagi savdo nuqtalari</h2></div><small>Xarita integratsiyasi keyingi bosqichda</small></div><div className="markets"><div className="map"><span>🥬</span><span>🏪</span><span>🥖</span><small>Demo xarita ko‘rinishi</small></div><div className="shops">{["🏬　Markaziy dehqon bozori","🛒　Baraka market","🥐　Nonvoyxona №1"].map(s=><div key={s}>{s}<b>Ochiq</b></div>)}</div></div></section>
-<section className="delivery" id="delivery"><Truck size={28}/><div><label>BUYURTMANI KUZATISH</label><h2>Yetkazib berish — bir joyda</h2><p>Kuryer xaritasi, taxminiy yetib kelish vaqti va buyurtma holati backend ulangach ishlaydi.</p></div><span>● Demo rejim<br/><small>Backend ulanmagan</small></span></section><footer><b>ONLY BOZOR</b><small>© 2026 · V1 prototip</small><small>Shaffof. Qulay. Yaqin.</small></footer>
-{open&&<div className="backdrop" onClick={()=>setOpen(false)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modalHead"><h2>Savatcha</h2><button onClick={()=>setOpen(false)}><X/></button></div>{products.filter(p=>cart[p.id]).map(p=><div className="line" key={p.id}><span>{p.emoji} {p.name}</span><div><button onClick={()=>sub(p.id)}><Minus size={13}/></button> {cart[p.id]} <button onClick={()=>add(p.id)}><Plus size={13}/></button></div><b>{money(p.price*cart[p.id])}</b></div>)}{!count&&<p className="empty">Savatcha hozircha bo‘sh.</p>}<div className="total">Jami <b>{money(total)}</b></div><button className="checkout" onClick={()=>{setToast("Buyurtma uchun backend va to‘lov tizimi ulanishi kerak.");setOpen(false)}}>Buyurtmani rasmiylashtirish</button></div></div>}
-{toast&&<button className="toast" onClick={()=>setToast("")}>{toast} · yopish</button>}<button className="scan" onClick={()=>setToast("QR/shtrix-kod skaneri keyingi bosqichda ulanadi.")} aria-label="Skaner"><ScanLine/></button></main>}
+
+export default function Home(){
+  const [query,setQuery]=useState("");
+  const [category,setCategory]=useState("Barchasi");
+  const [cart,setCart]=useState<Record<number,number>>({});
+  const [favorites,setFavorites]=useState<number[]>([]);
+  const [cartOpen,setCartOpen]=useState(false);
+  const [mobileMenu,setMobileMenu]=useState(false);
+  const [notice,setNotice]=useState("");
+  const [activeTab,setActiveTab]=useState("Tavsiya etiladi");
+  const filtered=useMemo(()=>products.filter(p=>(category==="Barchasi"||p.category===category)&&(p.name+" "+p.shop).toLowerCase().includes(query.toLowerCase())),[category,query]);
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
+  const add=(id:number)=>setCart(v=>({...v,[id]:(v[id]||0)+1}));
+  const subtract=(id:number)=>setCart(v=>({...v,[id]:Math.max(0,(v[id]||0)-1)}));
+  const toggleFavorite=(id:number)=>setFavorites(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+  const toast=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(""),2600);};
+
+  return <main className="app-shell">
+    <div className="announcement"><Sparkles size={13}/> ONLY BOZOR — xarid qilishning yangi usuli <span>Hammasi bir platformada</span></div>
+    <header className="topbar">
+      <a className="brand" href="#"><span className="brand-symbol">O</span><span className="brand-name">ONLY <b>BOZOR</b><small>Aqlli savdo maydoni</small></span></a>
+      <nav className={mobileMenu?"nav-links nav-open":"nav-links"}>
+        <a className="active" href="#home">Bosh sahifa</a><a href="#catalog">Mahsulotlar</a><a href="#markets">Bozorlar</a><a href="#delivery">Yetkazib berish</a>
+      </nav>
+      <div className="header-actions">
+        <button className="icon-action" aria-label="Sevimlilar" onClick={()=>toast("Sevimlilar: "+favorites.length+" ta mahsulot")}><Heart size={19}/></button>
+        <button className="cart-action" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/><span>Savatcha</span><b>{count}</b></button>
+        <button className="mobile-menu" onClick={()=>setMobileMenu(v=>!v)} aria-label="Menyu"><Menu/></button>
+      </div>
+    </header>
+
+    <section className="hero" id="home">
+      <div className="hero-content">
+        <div className="eyebrow"><span className="eyebrow-dot"/> O‘ZBEKISTONNING YANGI MARKETPLACE’I</div>
+        <h1>Bozorning eng<br/>yaxshi tomoni —<em> bir joyda.</em></h1>
+        <p className="hero-description">Yaqin atrofdagi bozor va do‘konlarni kashf eting. Mahsulot narxlarini solishtiring va xaridingizni oson rejalashtiring.</p>
+        <div className="hero-search"><Search size={20}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")document.getElementById("catalog")?.scrollIntoView({behavior:"smooth"})}} placeholder="Nima xarid qilmoqchisiz?"/><button onClick={()=>document.getElementById("catalog")?.scrollIntoView({behavior:"smooth"})}>Qidirish <ArrowUpRight size={16}/></button></div>
+        <div className="hero-benefits"><span><i><PackageCheck size={15}/></i> Qulay xarid</span><span><i><MapPin size={15}/></i> Yaqin do‘konlar</span><span><i><Star size={15}/></i> Narxlarni solishtirish</span></div>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-glow"/>
+        <div className="hero-image-card">
+          <div className="hero-card-label"><span>BUGUNGI TANLOV</span><b><i/> YANGI</b></div>
+          <div className="hero-food-art"><span className="food-large">🥑</span><span className="food-orange">🍊</span><span className="food-berry">🍓</span><span className="food-leaf">🌿</span></div>
+          <div className="hero-card-bottom"><div><small>BOZORDAN SARALANDI</small><h3>Tabiiy va sarxil</h3><p>Har kuni yangi mahsulotlar</p></div><span className="round-arrow"><ArrowUpRight/></span></div>
+        </div>
+        <div className="floating-note note-top"><span className="note-icon"><MapPin size={16}/></span><span><b>Yaqin do‘konlar</b><small>Bir xaritada</small></span></div>
+        <div className="floating-note note-bottom"><span className="note-icon mint"><Truck size={16}/></span><span><b>Yetkazib berish</b><small>Buyurtmangiz yo‘lda</small></span><span className="pulse-dot"/></div>
+        <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+      </div>
+    </section>
+
+    <section className="trust-row"><div><b>01</b><span>Bozor va do‘konlar<small>Bitta katalogda</small></span></div><div><b>02</b><span>Qulay narx qidiruvi<small>Taqqoslash imkoniyati</small></span></div><div><b>03</b><span>Buyurtma kuzatuvi<small>Yetkazish holati</small></span></div><div><b>04</b><span>3D savdo konsepti<small>Rivojlantirish rejasida</small></span></div></section>
+
+    <section className="catalog-section section" id="catalog">
+      <div className="section-heading"><div><div className="eyebrow">SARALANGAN MAHSULOTLAR</div><h2>Bugun nimalar kerak?</h2><p>Mahsulotlarni ko‘ring va savatchangizga qo‘shing.</p></div><button className="text-link" onClick={()=>{setCategory("Barchasi");setQuery("")}}>Barchasini ko‘rish <ArrowUpRight size={17}/></button></div>
+      <div className="catalog-toolbar"><div className="category-pills">{categories.map(c=><button key={c.name} className={category===c.name?"category-pill selected":"category-pill"} onClick={()=>setCategory(c.name)}><span>{c.icon}</span>{c.name}</button>)}</div><button className="filter-button" onClick={()=>toast("Qo‘shimcha filtrlar keyingi versiyada qo‘shiladi.")}><SlidersHorizontal size={16}/> Filtr</button></div>
+      <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}>
+        <div className={"product-art art-"+p.color}><span className="product-emoji">{p.emoji}</span>{p.oldPrice&&<span className="discount-tag">CHEGIRMA</span>}<button className={favorites.includes(p.id)?"favorite-button favorited":"favorite-button"} onClick={()=>toggleFavorite(p.id)} aria-label="Sevimliga qo‘shish"><Heart size={17} fill={favorites.includes(p.id)?"currentColor":"none"}/></button><button className="quick-add" onClick={()=>add(p.id)}><Plus size={18}/></button></div>
+        <div className="product-details"><small className="product-shop">{p.shop}</small><h3>{p.name}</h3><div className="rating-line"><Star size={13} fill="currentColor"/> {p.rating} <span>·</span> {p.unit}</div><div className="price-line"><b>{money(p.price)}</b>{p.oldPrice&&<del>{money(p.oldPrice)}</del>}</div><button className="add-to-cart" onClick={()=>add(p.id)}>{cart[p.id]?"Savatchada · "+cart[p.id]:"Savatchaga qo‘shish"} <Plus size={15}/></button></div>
+      </article>)}</div>
+      {filtered.length===0&&<div className="no-results">Bu so‘rov bo‘yicha mahsulot topilmadi. Boshqa nom bilan qidirib ko‘ring.</div>}
+    </section>
+
+    <section className="markets-section section" id="markets">
+      <div className="section-heading"><div><div className="eyebrow">SAVDO NUQTALARI</div><h2>Bozorlar va do‘konlar</h2><p>Atrofingizdagi savdo joylarini bitta joydan ko‘ring.</p></div><button className="text-link" onClick={()=>toast("Haqiqiy xarita ulanishi keyingi bosqichda.")}>Xaritani ochish <ArrowUpRight size={17}/></button></div>
+      <div className="market-feature-grid"><div className="map-preview"><div className="map-street street-1"/><div className="map-street street-2"/><div className="map-street street-3"/><div className="map-block block-1"/><div className="map-block block-2"/><div className="map-block block-3"/><div className="map-pin mp-1">🥬</div><div className="map-pin mp-2">🛒</div><div className="map-pin mp-3">🥖</div><div className="map-you"><span/></div><div className="map-caption"><span><Navigation size={14}/> HUDUD XARITASI</span><b>Do‘konlar joylashuvi</b><small>Namoyish maketi · GPS ulanmagan</small></div><div className="map-zoom"><button onClick={()=>toast("Xarita kattalashtirish haqiqiy xarita ulanganda ishlaydi.")}>+</button><button onClick={()=>toast("Xarita kichraytirish haqiqiy xarita ulanganda ishlaydi.")}>−</button></div></div>
+      <div className="shop-cards">{shops.map((s,i)=><article className="shop-card" key={s.name}><div className={"shop-avatar shop-avatar-"+i}>{s.emoji}</div><div className="shop-info"><span>{s.kind}</span><h3>{s.name}</h3><div><Star size={12} fill="currentColor"/> {s.rating} <i/> <MapPin size={12}/> {s.distance}</div></div><button onClick={()=>toast(s.name+" — do‘kon sahifasi keyingi bosqichda.")} aria-label="Do‘konni ko‘rish"><ChevronRight size={19}/></button><small className="shop-tag">{s.tag}</small></article>)}</div></div>
+    </section>
+
+    <section className="virtual-section"><div className="virtual-copy"><div className="eyebrow">YANGI TAJRIBA · 3D</div><h2>Bozorni shunchaki ko‘rmang.<br/><em>Ichiga kiring.</em></h2><p>Virtual bozor konsepti: do‘konlar, javonlar va mahsulotlar bilan 3D muhit. Bu modul keyingi ishlab chiqish bosqichida haqiqiy interaktiv 3D ko‘rinishga aylantiriladi.</p><button onClick={()=>toast("3D bozor moduli hali ishlab chiqilmoqda.")}>3D loyiha haqida <ArrowUpRight size={17}/></button></div><div className="virtual-art"><div className="v-floor"/><div className="v-shop v-shop-a"><span>🥦　MEVA-SABZAVOT</span><div>🍎　🍊　🥑</div></div><div className="v-shop v-shop-b"><span>🥖　NONVOYXONA</span><div>🥐　🥨　🍞</div></div><div className="v-shop v-shop-c"><span>🛒　MARKET</span><div>🥛　🧀　🥚</div></div><div className="v-person">●</div><span className="v-label">3D BOZOR KONSEPTI</span></div></section>
+
+    <section className="delivery-section section" id="delivery"><div className="delivery-icon"><Truck size={27}/></div><div className="delivery-copy"><div className="eyebrow">BUYURTMANI YETKAZISH</div><h2>Xaridingiz eshigingizgacha.</h2><p>Kuryer holati, taxminiy yetib kelish vaqti va buyurtma kuzatuvi server integratsiyasidan keyin ishga tushadi.</p></div><div className="delivery-steps"><span className="step-done">01 <small>Buyurtma</small></span><i/><span>02 <small>Tayyorlanmoqda</small></span><i/><span>03 <small>Yetkazish</small></span></div></section>
+
+    <footer className="footer"><div className="footer-main"><a className="brand" href="#"><span className="brand-symbol">O</span><span className="brand-name">ONLY <b>BOZOR</b><small>Aqlli savdo maydoni</small></span></a><p>Mahalliy savdoni raqamli dunyo bilan bog‘laymiz.</p></div><div className="footer-links"><a href="#catalog">Mahsulotlar</a><a href="#markets">Bozorlar</a><a href="#delivery">Yetkazib berish</a></div><small>© 2026 ONLY BOZOR · V1 interfeys prototipi</small></footer>
+
+    {cartOpen&&<div className="modal-backdrop" onClick={()=>setCartOpen(false)}><section className="cart-modal" onClick={e=>e.stopPropagation()}><div className="modal-heading"><div><small>XARIDLARINGIZ</small><h2>Savatcha <span>({count})</span></h2></div><button onClick={()=>setCartOpen(false)}><X/></button></div>{products.filter(p=>cart[p.id]>0).map(p=><div className="cart-row" key={p.id}><span className="cart-emoji">{p.emoji}</span><div className="cart-product"><b>{p.name}</b><small>{money(p.price)}</small></div><div className="quantity"><button onClick={()=>subtract(p.id)}><Minus size={13}/></button><b>{cart[p.id]}</b><button onClick={()=>add(p.id)}><Plus size={13}/></button></div><strong>{money(p.price*cart[p.id])}</strong></div>)}{count===0&&<div className="empty-cart"><ShoppingBag size={35}/><b>Savatcha hozircha bo‘sh</b><small>Mahsulotlarni tanlab, savatchaga qo‘shing.</small></div>}<div className="cart-total"><span>Jami summa</span><b>{money(total)}</b></div><button className="checkout-button" onClick={()=>{setCartOpen(false);toast("Buyurtma rasmiylashtirish uchun backend va to‘lov hamkori kerak.")}}>Buyurtmani davom ettirish <ArrowUpRight size={17}/></button><p className="secure-note">Demo rejim · haqiqiy to‘lov amalga oshirilmaydi</p></section></div>}
+    {notice&&<div className="toast-message">{notice}</div>}
+    <button className="scan-fab" onClick={()=>toast("Kamera orqali skanerlash keyingi bosqichda ulanadi.")} aria-label="Mahsulotni skanerlash"><ScanLine size={22}/></button>
+  </main>;
+}
