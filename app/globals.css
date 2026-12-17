@@ -129,3 +129,36 @@ body{padding-bottom:94px}
 .shop-object-row button{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:#ffffff08;color:#e9a2a2}
 .shop-object-list>small{display:block;margin-top:12px;color:var(--muted);font-size:8px;line-height:1.7}
 @media(max-width:800px){.courier-layout{grid-template-columns:1fr}.shop-builder{grid-template-columns:1fr}.shop-room{height:300px}.courier-map-head{flex-direction:column}.courier-map-head>button{align-self:flex-start}.bottom-nav{overflow-x:auto;justify-content:flex-start}.bottom-nav-item{min-width:64px}}
+
+
+/* ONLY BOZOR — stable dark shell, motion and selected-tab droplet */
+:root{color-scheme:dark}
+html{background:#0d191d;scroll-behavior:smooth}
+body{background:#0d191d;color:var(--text);min-height:100vh;overflow-x:hidden}
+.app-shell{isolation:isolate}
+section[id]{scroll-margin-top:24px}
+.bottom-nav{isolation:isolate;overflow:visible;touch-action:pan-x}
+.bottom-nav-item{z-index:1;position:relative;min-height:48px;transition:transform .22s cubic-bezier(.2,.8,.2,1),color .22s,background .22s}
+.bottom-nav-item:active,.cart-fab:active,.scan-fab:active,button:active{transform:scale(.94);filter:brightness(1.12)}
+.bottom-nav-item.active{background:transparent;color:var(--green);text-shadow:0 0 15px #b7f58b55}
+.bottom-nav-item.active:before{content:"";position:absolute;inset:2px 3px;border-radius:12px;background:linear-gradient(145deg,#b7f58b20,#b7f58b08);z-index:-1}
+.bottom-nav-drop{position:absolute;left:0;top:-5px;width:11px;height:11px;border-radius:70% 0 70% 70%;background:linear-gradient(145deg,#eaffd9,var(--green) 70%);box-shadow:0 0 10px #b7f58b,0 0 22px #b7f58b88;transform:translateX(-50%) rotate(-45deg);pointer-events:none;opacity:0;transition:left .32s cubic-bezier(.2,.8,.2,1),opacity .18s;z-index:3}
+.bottom-nav.has-drop .bottom-nav-drop{opacity:1}
+button,.product-card,.promo-card,.shop-card,.order-card,.cart-modal{ -webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.cart-modal{animation:bozorModalIn .25s cubic-bezier(.2,.8,.2,1) both}
+.modal-backdrop{animation:bozorBackdropIn .18s ease-out both}
+@keyframes bozorModalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bozorBackdropIn{from{opacity:0}to{opacity:1}}
+.hero-content,.hero-visual,.section-heading,.product-card,.shop-card{animation:bozorEnter .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bozorEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ .bottom-nav{width:calc(100% - 14px);left:7px;right:7px;transform:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;padding:6px 4px;bottom:max(8px,env(safe-area-inset-bottom));background:rgba(13,25,31,.94);border-color:#b7f58b35;box-shadow:0 10px 34px #000a,inset 0 1px #ffffff14}
+ .bottom-nav-item{min-width:0;font-size:clamp(7px,1.9vw,9px);padding:7px 0;gap:4px}
+ .bottom-nav-item svg{width:17px;height:17px}
+ .bottom-nav-drop{top:-4px;width:9px;height:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
