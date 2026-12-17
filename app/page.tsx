@@ -66,45 +66,20 @@ export default function Home(){
   const [storageReady,setStorageReady]=useState(false);
   const [introVisible,setIntroVisible]=useState(true);
   const [introStarted,setIntroStarted]=useState(false);
-  const introVoiceStarted=useRef(false);
-  const speakIntro=()=>{
-    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
-      toast("Bu brauzer ovozli o‘qishni qo‘llamaydi.");
-      return;
+  const introAudioRef=useRef<HTMLAudioElement>(null);
+  const startIntroAudio=async()=>{
+    const audio=introAudioRef.current;
+    if(!audio){toast("Tanishtiruv ovozi topilmadi.");return;}
+    try{
+      audio.currentTime=0;
+      await audio.play();
+      setNotice("ONLY BOZOR tanishtiruvi boshlandi");
+    }catch{
+      toast("Ovozni ijro etib bo‘lmadi. Qayta urinib ko‘ring.");
     }
-    const synth=window.speechSynthesis;
-    introVoiceStarted.current=true;
-    synth.cancel();
-    synth.resume();
-    const utterance=new SpeechSynthesisUtterance(
-      "Butun dunyo bo‘ylab xarid qilish endi oson. Sizga eng yaqin va eng qulay takliflarni toping. Eng arzon narxlar, chegirmalar va foydali mahsulotlar — barchasi bir joyda. Only Bozor!"
-    );
-    utterance.rate=0.82;
-    utterance.pitch=1;
-    utterance.lang="uz-UZ";
-    const voices=synth.getVoices();
-    // Ruscha ovoz o‘zbekcha so‘zlarni noto‘g‘ri talaffuz qilishi mumkin.
-    const selected=voices.find(v=>v.lang.toLowerCase()==="uz-uz")
-      || voices.find(v=>v.lang.toLowerCase().startsWith("uz"));
-    if(selected) utterance.voice=selected;
-    utterance.onstart=()=>setNotice("ONLY BOZOR tanishtiruvi boshlandi");
-    utterance.onerror=()=>{introVoiceStarted.current=false;setNotice("Ovoz brauzer tomonidan bloklandi. Ekranga bir marta teging.");};
-    synth.speak(utterance);
   };
-
-  // Kirish animatsiyasi sahifa ochilishi bilan boshlanadi. Brauzer avtomatik ovozni
-  // bloklasa, birinchi foydalanuvchi teginishida ovoz qayta ishga tushadi.
   useEffect(()=>{
     setIntroStarted(true);
-    const timer=window.setTimeout(()=>speakIntro(),650);
-    const unlock=()=>{if(!introVoiceStarted.current) speakIntro();};
-    window.addEventListener("pointerdown",unlock,{once:true});
-    window.addEventListener("keydown",unlock,{once:true});
-    return ()=>{
-      window.clearTimeout(timer);
-      window.removeEventListener("pointerdown",unlock);
-      window.removeEventListener("keydown",unlock);
-    };
   },[]);
 
   useEffect(()=>{
@@ -154,7 +129,8 @@ export default function Home(){
   const addShopObject=(type:"shelf"|"product")=>{const [emoji,name]=shopItem.split("|");setShopObjects(v=>[...v,{id:Date.now(),type,emoji:type==="shelf"?"🗄️":emoji,name:type==="shelf"?"Yangi javon":name}]);};
   const placeOrder=()=>{if(count===0){toast("Avval savatchaga mahsulot qo‘shing.");return;}if(!deliveryAddress.trim()){toast("Yetkazib berish manzilini kiriting.");return;}const order:Order={id:"OB-"+Date.now().toString().slice(-7),items:products.filter(p=>cart[p.id]>0).map(p=>({name:p.name,qty:cart[p.id],price:p.price,emoji:p.emoji})),total:total+courierFee,address:deliveryAddress.trim(),payment:paymentMethod,courierFee,status:"Buyurtma qabul qilindi",eta:"45–60 daqiqa (demo taxmin)",createdAt:new Date().toLocaleString("uz-UZ")};setOrders(v=>[order,...v]);setCart({});setCheckoutOpen(false);setCartOpen(false);setActiveBottom("orders");setTimeout(()=>document.getElementById("orders")?.scrollIntoView({behavior:"smooth"}),100);toast("Buyurtma "+order.id+" yaratildi. Demo rejimda saqlandi.");};
 
-  return <main className="app-shell">\n    {introVisible&&<div className={introStarted?"only-bozor-intro intro-started":"only-bozor-intro"} role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
+  return <main className="app-shell">\n    <audio ref={introAudioRef} src="/audio/only-bozor-intro.mp3" preload="auto" onEnded={()=>setIntroVisible(false)} />
+    {introVisible&&<div className={introStarted?"only-bozor-intro intro-started":"only-bozor-intro"} role="dialog" aria-label="ONLY BOZOR tanishtiruv animatsiyasi">
       <div className="intro-topline"><span className="intro-logo">O</span><span>ONLY <b>BOZOR</b></span><small>YANGI SAVDO TAJRIBASI</small></div>
       <div className="intro-stage">
         <div className="intro-globe"><div className="globe-grid"/><span>🌍</span><i className="globe-orbit orbit-a"/><i className="globe-orbit orbit-b"/></div>
@@ -164,7 +140,7 @@ export default function Home(){
         <div className="intro-orbit intro-orbit-one"/><div className="intro-orbit intro-orbit-two"/>
       </div>
       <div className="intro-copy"><span className="intro-kicker">XARID QILISHNING YANGI USULI</span><h1>Butun bozor<br/><em>bir joyda.</em></h1><p>Yaqin do‘konlar. Qulay narxlar. Aqlli xarid.</p></div>
-      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>Bozorga kirish <span>↗</span></button><button className="intro-skip" onClick={()=>{setIntroVisible(false);window.speechSynthesis?.cancel();}}>O‘tkazib yuborish</button></div>
+      <div className="intro-bottom"><button className="intro-enter" onClick={()=>{void startIntroAudio();}}>Boshlash <span>↗</span></button><button className="intro-skip" onClick={()=>{introAudioRef.current?.pause();setIntroVisible(false);}}>O‘tkazib yuborish</button></div>
       <div className="intro-progress"><i/></div>
     </div>}
 
