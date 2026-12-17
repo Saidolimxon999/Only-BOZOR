@@ -94,6 +94,18 @@ export default function Home(){
   const toggleFavorite=(id:number)=>setFavorites(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
   const toast=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(""),2600);};
   const goTo=(id:string)=>{setActiveBottom(id);document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setMobileMenu(false);};
+  useEffect(()=>{
+    const ids=["home","catalog","promotions","markets","orders","courier","3d-shop"];
+    const nodes=ids.map(id=>document.getElementById(id)).filter((node):node is HTMLElement=>node instanceof HTMLElement);
+    if(!("IntersectionObserver" in window)) return;
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(visible) setActiveBottom(visible.target.id);
+    },{rootMargin:"-18% 0px -58% 0px",threshold:[0,.15,.35,.6]});
+    nodes.forEach(node=>observer.observe(node));
+    return ()=>observer.disconnect();
+  },[]);
+
   const detectLocation=()=>{if(!navigator.geolocation){setLocationMessage("Brauzer joylashuvni qo‘llamaydi.");return;}setLocationMessage("Joylashuv aniqlanmoqda…");navigator.geolocation.getCurrentPosition(pos=>{setCourierLocation({lat:pos.coords.latitude,lon:pos.coords.longitude});setLocationMessage("Joylashuv aniqlandi · GPS ruxsati berilgan.");},()=>setLocationMessage("Joylashuvga ruxsat berilmadi yoki GPS ishlamadi."),{enableHighAccuracy:true,timeout:12000});};
   const acceptCourierJob=(id:string)=>{setCourierJobs(v=>v.map(j=>j.id===id?{...j,status:"Siz qabul qildingiz"}:j));toast(id+" buyurtmasi demo rejimda qabul qilindi.");};
   const addShopObject=(type:"shelf"|"product")=>{const [emoji,name]=shopItem.split("|");setShopObjects(v=>[...v,{id:Date.now(),type,emoji:type==="shelf"?"🗄️":emoji,name:type==="shelf"?"Yangi javon":name}]);};
@@ -186,6 +198,7 @@ export default function Home(){
       <button className={activeBottom==="orders"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("orders")}><PackageCheck size={19}/><span>Buyurtmalar</span>{orders.length>0&&<i>{orders.length}</i>}</button>
       <button className={activeBottom==="courier"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("courier")}><Truck size={19}/><span>Kuryer</span></button>
       <button className={activeBottom==="3d-shop"?"bottom-nav-item active":"bottom-nav-item"} onClick={()=>goTo("3d-shop")}><Store size={19}/><span>3D do‘kon</span></button>
+      <span className="bottom-nav-drop" aria-hidden="true"/>
     </nav>
     <button className="cart-fab" onClick={()=>{setCheckoutOpen(false);setCartOpen(true);}} aria-label="Savatchani ochish"><ShoppingBag size={21}/>{count>0&&<i>{count}</i>}</button>
     <button className="scan-fab" onClick={()=>toast("Kamera orqali skanerlash keyingi bosqichda ulanadi.")} aria-label="Mahsulotni skanerlash"><ScanLine size={22}/></button>
