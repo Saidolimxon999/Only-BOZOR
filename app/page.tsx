@@ -63,7 +63,8 @@ export default function Home(){
   const [locationMessage,setLocationMessage]=useState("Joylashuv hali aniqlanmagan.");
   const [shopObjects,setShopObjects]=useState([{id:1,type:"shelf",emoji:"🗄️",name:"Javon"},{id:2,type:"product",emoji:"🍎",name:"Olma"},{id:3,type:"product",emoji:"🥛",name:"Sut"}]);
   const [shopItem,setShopItem]=useState("🍎|Olma");
-  const [storageReady,setStorageReady]=useState(false);\n  const [introVisible,setIntroVisible]=useState(true);
+  const [storageReady,setStorageReady]=useState(false);
+  const [introVisible,setIntroVisible]=useState(true);
   const [voiceEnabled,setVoiceEnabled]=useState(true);
   useEffect(()=>{
     if(!introVisible || !voiceEnabled) return;
