@@ -217,3 +217,9 @@ button{touch-action:manipulation}
 .only-bozor-intro:not(.intro-started) .intro-copy{animation:none!important;opacity:1!important;transform:none!important}
 .only-bozor-intro:not(.intro-started) .intro-enter{animation:none!important;opacity:1!important;transform:none!important}
 .only-bozor-intro .intro-enter{animation-delay:.25s!important}
+
+/* Intro controls remain clickable above every animation layer. */
+.only-bozor-intro{pointer-events:auto;z-index:999999;background-color:#050d12!important}
+.only-bozor-intro .intro-bottom{position:relative;z-index:20;pointer-events:auto}
+.only-bozor-intro .intro-enter,.only-bozor-intro .intro-skip{position:relative;z-index:21;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background-color:#080d12!important;color-scheme:dark}
