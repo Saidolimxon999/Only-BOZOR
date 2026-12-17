@@ -119,7 +119,7 @@ export default function Home(){
         <a className="active" href="#home">Bosh sahifa</a><a href="#catalog">Mahsulotlar</a><a href="#markets">Bozorlar</a><a href="#delivery">Yetkazib berish</a>
       </nav>
       <div className="header-actions">
-        <button className="icon-action" aria-label="Sevimlilar" onClick={()=>toast("Sevimlilar: "+favorites.length+" ta mahsulot")}><Heart size={19}/></button>
+        <a className="cart-action" href="/kirish" style={{textDecoration:"none"}}>Kirish / Ro‘yxatdan o‘tish</a><button className="icon-action" aria-label="Sevimlilar" onClick={()=>toast("Sevimlilar: "+favorites.length+" ta mahsulot")}><Heart size={19}/></button>
         <button className="cart-action" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/><span>Savatcha</span><b>{count}</b></button>
         <button className="mobile-menu" onClick={()=>setMobileMenu(v=>!v)} aria-label="Menyu"><Menu/></button>
       </div>
