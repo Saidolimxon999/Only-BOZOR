@@ -76,17 +76,17 @@ export default function Home(){
     introVoiceStarted.current=true;
     synth.cancel();
     synth.resume();
-    const utterance=new SpeechSynthesisUtterance("Butun dunyo bo‘ylab xaridlar boshlandi. Va bittasi aynan sizga yaqin. Eng arzoni topiladi. Eng arzoni kerakmi? Only Bozor. Chegirmalar va eng arzon narxlar bir joyda.");
-    utterance.rate=0.9;
+    const utterance=new SpeechSynthesisUtterance(
+      "Butun dunyo bo‘ylab xarid qilish endi oson. Sizga eng yaqin va eng qulay takliflarni toping. Eng arzon narxlar, chegirmalar va foydali mahsulotlar — barchasi bir joyda. Only Bozor!"
+    );
+    utterance.rate=0.82;
     utterance.pitch=1;
+    utterance.lang="uz-UZ";
     const voices=synth.getVoices();
-    const selected=voices.find(v=>v.lang.toLowerCase().startsWith("uz")) || voices.find(v=>v.lang.toLowerCase().startsWith("ru")) || voices.find(v=>v.default) || voices[0];
-    if(selected){
-      utterance.voice=selected;
-      utterance.lang=selected.lang;
-    }else{
-      utterance.lang="uz-UZ";
-    }
+    // Ruscha ovoz o‘zbekcha so‘zlarni noto‘g‘ri talaffuz qilishi mumkin.
+    const selected=voices.find(v=>v.lang.toLowerCase()==="uz-uz")
+      || voices.find(v=>v.lang.toLowerCase().startsWith("uz"));
+    if(selected) utterance.voice=selected;
     utterance.onstart=()=>setNotice("ONLY BOZOR tanishtiruvi boshlandi");
     utterance.onerror=()=>{introVoiceStarted.current=false;setNotice("Ovoz brauzer tomonidan bloklandi. Ekranga bir marta teging.");};
     synth.speak(utterance);
