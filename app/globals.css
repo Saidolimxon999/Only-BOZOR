@@ -169,7 +169,7 @@ button{touch-action:manipulation}
 
 
 /* ONLY BOZOR animated welcome intro */
-.only-bozor-intro:not(.intro-started) *{animation-play-state:paused!important}.intro-enter{animation-delay:.25s!important}.only-bozor-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,4vh,38px) 22px max(20px,env(safe-area-inset-bottom));color:#f4fff7;background:radial-gradient(ellipse at 50% 35%,#174c3b 0%,#0b211e 48%,#050d12 100%);font-family:Manrope,system-ui,sans-serif;isolation:isolate}
+.only-bozor-intro:not(.intro-started) *{animation-play-state:paused!important}.intro-enter{animation-delay:.25s!important}.only-bozor-intro.intro-started *{animation-play-state:running!important}.only-bozor-intro.intro-started .intro-progress i{animation: introProgress 13s linear both!important}.only-bozor-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,4vh,38px) 22px max(20px,env(safe-area-inset-bottom));color:#f4fff7;background:radial-gradient(ellipse at 50% 35%,#174c3b 0%,#0b211e 48%,#050d12 100%);font-family:Manrope,system-ui,sans-serif;isolation:isolate}
 .only-bozor-intro:before,.only-bozor-intro:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .only-bozor-intro:before{width:70vw;height:70vw;max-width:520px;max-height:520px;left:-35%;top:18%;background:radial-gradient(circle,#51d79b20,transparent 68%)}
 .only-bozor-intro:after{width:70vw;height:70vw;max-width:520px;max-height:520px;right:-38%;bottom:4%;background:radial-gradient(circle,#b7f58b18,transparent 68%)}
@@ -210,4 +210,4 @@ button{touch-action:manipulation}
 @keyframes introMarket{0%,67%{opacity:0;transform:translateY(50px) scale(.8)}76%,100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introCopyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes introButtonIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes introProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-height:680px){.intro-stage{height:34vh;min-height:190px}.intro-market{height:175px}.intro-copy h1{font-size:34px}.intro-bottom{gap:6px}}
-@media(prefers-reduced-motion:reduce){.only-bozor-intro *{animation-duration:1ms!important;animation-iteration-count:1!important}}
+
